@@ -1,6 +1,6 @@
 <div align="center">
 
-# 전한준 · Hanjun Jeon
+# 전한준 · Hanjoon Jeon
 
 한국항공대학교 소프트웨어학과
 
@@ -18,9 +18,9 @@
 | --- | --- | --- |
 | 2024.09–2025.03 | UMC 7기 · Farm-on | 게시판 Spring 백엔드 개발 |
 | 2025.09–2025.11 | 스위프 앱 3기 · Kori **(1등)** | 추천 모델 및 팔로우 기능 개발 |
-| 2026.03–2026.06 | 산학 프로젝트 · Fresh Kitchen | 조장,Spring AI와 pg_vector를 이용한 RAG 기법의 챗봇 개발, AWS 인프라 설계, 알림 시스템 개발 |
+| 2026.03–2026.06 | 산학 프로젝트 · Fresh Kitchen | 조장, AWS 인프라 설계, Spring AI·pgvector 기반 RAG 챗봇 및 알림 시스템 개발 |
 | 2026.09–2026.12 | 캡스톤 · SmartHealthDog | 반려동물 건강 서비스 백엔드, 산책·조도 시스템 개발 |
-| 2026.09–2026.12 | 온디바이스 AI · 지하철 PM 반입 감지 | 라즈베리 파이 기반 YOLO 모델 학습 및 NPU 변환 (파인튜닝) |
+| 2026.09–2026.12 | 온디바이스 AI · 지하철 PM 반입 감지 | 라즈베리 파이 기반 YOLO 모델 파인튜닝 및 NPU 변환 |
 
 ## Development Experience
 
@@ -30,11 +30,12 @@
 
 ### Fresh Kitchen — 산학 프로젝트
 
-**조장 · 인프라 설계·알림 시스템 개발**
+**조장 · 인프라 설계·챗봇·알림 시스템 개발**
 
 식재료를 사진으로 등록하고 유통기한을 관리하는 서비스입니다.
 
-- AWS S3,CodeDeploy, ALB·Auto Scaling 기반 인프라 설계, GitHub Actions CI/CD 구축
+- AWS ALB·Auto Scaling·S3 기반 인프라 설계, GitHub Actions·CodeDeploy CI/CD 구축
+- Spring AI·pgvector를 활용한 RAG 기반 레시피 챗봇 개발
 - FCM 기반 유통기한 임박 알림 개발
 - PostgreSQL 인덱스 적용으로 식재료 검색 실행 시간 31.0ms → 1.08ms 단축
 - 동시 사용자 200명 부하 테스트, CloudWatch 모니터링 구성
@@ -68,8 +69,11 @@
 
 반려동물의 건강 관리를 돕는 서비스입니다.
 
-- 산책 시스템 개발
-- 조도 시스템 개발
+- 휴식 시간을 제외한 실제 산책 시간 저장 기능 개발
+- 조도 센서 기반 날짜별 햇빛 노출 달성률 조회 기능 개발
+- 시·도, 시·군·구 기준 보호소 검색 기능 개선
+
+[Backend →](https://github.com/hanjun2022/Capsone_SmartHealthDog)
 
 </td>
 <td width="50%" valign="top">
@@ -80,9 +84,11 @@
 
 전동 킥보드 등의 지하철 반입을 실시간으로 감지합니다.
 
-- YOLO11n 전이학습, 8개 클래스를 위험·안전·정상으로 재구성
-- PyTorch 모델을 DEEPX NPU용 .dxnn으로 변환
-- 라즈베리파이 5 + DEEPX M1 환경에서 구동
+- YOLO11n 파인튜닝으로 9개 클래스 탐지, 반입 규정에 따라 위험 여부 판정
+- ONNX 모델을 INT8로 양자화해 DEEPX NPU용 .dxnn으로 변환
+- 라즈베리 파이 5 + DEEPX DX-M1에서 비동기 파이프라인으로 구동
+
+[Code →](https://github.com/hanjun2022/Yolo_pm_project)
 
 </td>
 </tr>
