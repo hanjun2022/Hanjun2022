@@ -6,7 +6,7 @@
 
 인프라와 백엔드에 관심 많은 엔지니어입니다.
 
-[![Blog](https://img.shields.io/badge/Blog-20C997?style=flat-square)](블로그_주소)
+[![Blog](https://img.shields.io/badge/Blog-20C997?style=flat-square)](https://try2022.tistory.com/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/hanjun2022)
 [![Email](https://img.shields.io/badge/Email-03C75A?style=flat-square)](mailto:hjun16@naver.com)
 
@@ -18,9 +18,9 @@
 | --- | --- | --- |
 | 2024.09–2025.03 | UMC 7기 · Farm-on | 게시판 Spring 백엔드 개발 |
 | 2025.09–2025.11 | 스위프 앱 3기 · Kori **(1등)** | 추천 모델 및 팔로우 기능 개발 |
-| 2026.03–2026.06 | 산학 프로젝트 · Fresh Kitchen | 인프라 설계, 알림 시스템 개발 |
+| 2026.03–2026.06 | 산학 프로젝트 · Fresh Kitchen | 조장,Spring AI와 pg_vector를 이용한 RAG 기법의 챗봇 개발, AWS 인프라 설계, 알림 시스템 개발 |
 | 2026.09–2026.12 | 캡스톤 · SmartHealthDog | 반려동물 건강 서비스 백엔드, 산책·조도 시스템 개발 |
-| 2026.09–2026.12 | 온디바이스 AI · 지하철 PM 반입 감지 | 라즈베리 파이 기반 YOLO 모델 학습 및 NPU 변환 |
+| 2026.09–2026.12 | 온디바이스 AI · 지하철 PM 반입 감지 | 라즈베리 파이 기반 YOLO 모델 학습 및 NPU 변환 (파인튜닝) |
 
 ## Development Experience
 
@@ -30,16 +30,16 @@
 
 ### Fresh Kitchen — 산학 프로젝트
 
-**인프라 설계·알림 시스템 개발**
+**조장 · 인프라 설계·알림 시스템 개발**
 
-음식물 쓰레기를 줄이도록 돕는 식재료 관리 서비스입니다.
+식재료를 사진으로 등록하고 유통기한을 관리하는 서비스입니다.
 
-- Kubernetes·ArgoCD 기반 CI/CD 파이프라인 구축
-- 리소스가 제한된 VM 환경에 AI 모델 배포·운영
-- 알림 시스템 개발
-- 인덱스 적용으로 데이터베이스 조회 최적화
+- AWS S3,CodeDeploy, ALB·Auto Scaling 기반 인프라 설계, GitHub Actions CI/CD 구축
+- FCM 기반 유통기한 임박 알림 개발
+- PostgreSQL 인덱스 적용으로 식재료 검색 실행 시간 31.0ms → 1.08ms 단축
+- 동시 사용자 200명 부하 테스트, CloudWatch 모니터링 구성
 
-[Backend →](https://github.com/fresh-kitchen-team/fresh-kitchen)
+[Backend →](https://github.com/hanjun2022/FreshKitchenProject)
 
 </td>
 <td width="50%" valign="top">
@@ -48,11 +48,11 @@
 
 **추천 모델·팔로우 기능 개발**
 
-나와 비슷한 사용자를 추천해 주는 외국인 대상 앱입니다.
+한국에 사는 외국인이 친구를 만나고 소통하는 소셜 앱입니다.
 
 - Reddit 설문으로 외국인 예비 사용자의 요구사항 수집
-- 나이·거주지·공부 목적에 가중치를 둔 코사인 유사도 추천
-- 팔로우 기능 개발
+- 목적·나이·국가·언어·최근 활동에 가중치를 둔 사용자 추천 모델 개발
+- 팔로우 요청·수락·거절·취소 기능 개발
 - 한 달 만에 사용자 약 300명 확보
 
 [Backend →](https://github.com/hanjun2022/Foregin-Kori-dev)
@@ -71,8 +71,6 @@
 - 산책 시스템 개발
 - 조도 시스템 개발
 
-[Backend →](저장소_주소)
-
 </td>
 <td width="50%" valign="top">
 
@@ -86,7 +84,21 @@
 - PyTorch 모델을 DEEPX NPU용 .dxnn으로 변환
 - 라즈베리파이 5 + DEEPX M1 환경에서 구동
 
-[Code →](저장소_주소)
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+### Farm-on — UMC 7기
+
+**게시판 백엔드 개발**
+
+농업인과 농업 전문가를 연결하는 커뮤니티 플랫폼입니다.
+
+- Spring Boot·JPA 기반 자유·Q&A·전문가 칼럼 게시판 API 개발
+- 게시글 작성·조회·삭제 및 검색 기능 개발
+
+[Backend →](https://github.com/hanjun2022/Farm-on-Project)
 
 </td>
 </tr>
@@ -94,8 +106,8 @@
 
 ## Currently Learning
 
-- **Infra** — AWS와 Kubernetes 구조·배포 방법 정리 [Blog](블로그_주소)
-- **Algorithms** — 자료구조와 알고리즘 문제 풀이 [저장소 이름](저장소_주소)
+- **Infra** — AWS와 Kubernetes 구조·배포 방법 정리 [Blog](https://try2022.tistory.com/)
+- **Algorithms** — 자료구조와 알고리즘 문제 풀이
 
 ## Tech Stack
 
@@ -107,6 +119,7 @@
 ### Backend & Database
 
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![JPA](https://img.shields.io/badge/JPA-59666C?style=flat-square)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
@@ -117,6 +130,7 @@
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
 ![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=flat-square&logo=argo&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 ![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
 ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
 ![Elasticsearch](https://img.shields.io/badge/Elasticsearch-005571?style=flat-square&logo=elasticsearch&logoColor=white)
